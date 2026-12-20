@@ -1,0 +1,82 @@
+{
+  "nodes": {
+    "home-manager": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797701612,
+        "narHash": "sha256-vsrt3LMW0FZYh1oYJD2IWq3IHsS3ec9Js1DhaBrWd3U=",
+        "owner": "nix-community",
+        "repo": "home-manager",
+        "rev": "3c830b3ed879d0919da958ec9f3e30ab54e736bc",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "repo": "home-manager",
+        "type": "github"
+      }
+    },
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1797460341,
+        "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "root": {
+      "inputs": {
+        "home-manager": "home-manager",
+        "nixpkgs": "nixpkgs",
+        "valhalla-dots": "valhalla-dots",
+        "ytm-rs": "ytm-rs"
+      }
+    },
+    "valhalla-dots": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1772597618,
+        "narHash": "sha256-dVE/j6DJvwy62Q3gW1ejumoLDKfGDjgLb4VsmD4f+zE=",
+        "owner": "happyzxzxz",
+        "repo": "valhallaDots",
+        "rev": "a9cf030d35f75027e2564e53bc995d58e8328bf8",
+        "type": "github"
+      },
+      "original": {
+        "owner": "happyzxzxz",
+        "repo": "valhallaDots",
+        "type": "github"
+      }
+    },
+    "ytm-rs": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797728529,
+        "narHash": "sha256-qLEKbzsdZ+rIrNUs/tTVlZ6RUvF3ffd4PcVFRWQVW6g=",
+        "owner": "grapedjuice",
+        "repo": "ytm-rs",
+        "rev": "58ba685a892f85a11275ea81440f013330347a8a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "grapedjuice",
+        "repo": "ytm-rs",
+        "type": "github"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}

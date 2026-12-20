@@ -1,0 +1,205 @@
+env {
+    SDL_VIDEODRIVER wayland,x11
+    QT_QPA_PLATFORM wayland
+    ELECTRON_OZONE_PLATFORM_HINT wayland
+    QT_QPA_PLATFORMTHEME qt6ct
+    GTK_CSD 0
+    XDG_CURRENT_DESKTOP wlr
+    # XDG_SESSION_TYPE wayland
+    # XDG_SESSION_DESKTOP river
+}
+
+workspacerules [
+    id, -1, onEmpty, launch, foot
+    id, [0-4], layout, bsp
+    id, [5], layout, monocle
+    id, [6-8 9 10], layout, scrolling
+    any, pinToOutput, none
+]
+
+layout_config {
+    bsp {
+        # split_override 1, 1
+        smart_gaps false
+        gaps 3
+    }
+    scrolling {
+        gaps 0
+        initial_width 0.5
+        center_only_one true
+        presets 0.33333, 0.5, 0.66667
+    }
+    monocle {
+        gaps 0
+    }
+}
+
+animations {
+    move {
+        duration 500_000
+        easing bounceOut
+    }
+    resize {
+        duration 500_000
+        easing bounceOut
+    }
+    workspace {
+        duration 500_000
+        easing elasticOut, amplitude=0.005, period=0.5
+    }
+}
+
+xcursor {
+    theme Adwaita
+    size 24
+}
+
+keybinds [
+    super, q, close, Focus
+    super, m, exit
+    super, Escape, pointerOp, xkill
+    super, Return, launch, alacritty
+    super, d, launch, fuzzel
+    none, Print, launch, grim - | tee /tmp/scrt.png | wl-copy
+    ctrl, Print, launch, grim -g "$(slurp)" - | tee /tmp/rscrt.png | wl-copy
+
+    super, f, fullscreen, toggle, Focus
+    super, Tab, focusWorkspace, PrevActive
+    super, v, floating, toggle, Focus
+    super, s, layoutCommand, bsp, changeSplit
+    super+shift, s, layoutCommand, bsp, swapAllSplits
+    none, F12, overlay, toggle, -1
+    super, F12, sendToWorkspace, -1
+
+    none, XF86AudioRaiseVolume, launch, wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+
+    none, XF86AudioLowerVolume, launch, wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
+    none, XF86AudioMute, launch, wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+
+    super, h, moveFocus, Left
+    super, l, moveFocus, Right
+    super, j, moveFocus, Down
+    super, k, moveFocus, Up
+
+    super, Left, moveFocus, Left
+    super, Right, moveFocus, Right
+    super, Down, moveFocus, Down
+    super, Up, moveFocus, Up
+
+    ctrl+super, Left, focusWorkspace, Previous
+    ctrl+super, Right, focusWorkspace, Next
+
+    super+shift, h, moveWindow, Left
+    super+shift, l, moveWindow, Right
+    super+shift, j, moveWindow, Down
+    super+shift, k, moveWindow, Up
+
+    super+shift, Left, moveWindow, Left
+    super+shift, Right, moveWindow, Right
+    super+shift, Down, moveWindow, Down
+    super+shift, Up, moveWindow, Up
+
+    super, 1, focusWorkspace, 0
+    super, 2, focusWorkspace, 1
+    super, 3, focusWorkspace, 2
+    super, 4, focusWorkspace, 3
+    super, 5, focusWorkspace, 4
+    super, 6, focusWorkspace, 5
+    super, 7, focusWorkspace, 6
+    super, 8, focusWorkspace, 7
+    super, 9, focusWorkspace, 8
+    super, 0, focusWorkspace, 9
+
+    super+shift, 1, moveToWorkspace, 0
+    super+shift, 2, moveToWorkspace, 1
+    super+shift, 3, moveToWorkspace, 2
+    super+shift, 4, moveToWorkspace, 3
+    super+shift, 5, moveToWorkspace, 4
+    super+shift, 6, moveToWorkspace, 5
+    super+shift, 7, moveToWorkspace, 6
+    super+shift, 8, moveToWorkspace, 7
+    super+shift, 9, moveToWorkspace, 8
+    super+shift, 0, moveToWorkspace, 9
+
+    super+ctrl, 1, sendToWorkspace, 0
+    super+ctrl, 2, sendToWorkspace, 1
+    super+ctrl, 3, sendToWorkspace, 2
+    super+ctrl, 4, sendToWorkspace, 3
+    super+ctrl, 5, sendToWorkspace, 4
+    super+ctrl, 6, sendToWorkspace, 5
+    super+ctrl, 7, sendToWorkspace, 6
+    super+ctrl, 8, sendToWorkspace, 7
+    super+ctrl, 9, sendToWorkspace, 8
+    super+ctrl, 0, sendToWorkspace, 9
+
+    super, t, pin, enable, Focus
+    super+shift, t, pin, disable, Focus
+]
+
+pointer_binds [
+    super      , Left, pointerOp, move
+    super+shift, Left, pointerOp, resize
+]
+
+
+window_management {
+    pointer_follows_focus true
+    focus_follows_pointer true
+    float_move 0.1
+    border {
+        width 3
+            colours {
+                pinned rgb8, 0xB0, 0xA0, 0x40
+                focus rgba8, 0, 0xA0, 0, 0xAA
+                inactive hsl, 1, 1, 0.5, 0.5
+            }
+    }
+}
+
+windowrules [
+    appid, com.mitchellh.ghostty, workspace, 1
+    appid, zenity, float, true
+]
+
+
+startup [
+    dbus-update-activation-environment --all --systemd
+    kanshi
+    wayneko --layer top
+	swaybg -i ~/Pictures/Wallpaper.jpg -m fit
+	channel
+]
+
+# requires https://codeberg.org/Sivecano/channel
+input {
+    profiles {
+        default {
+            keyboard {
+                layout gb
+                repeat {
+                    rate 25
+                    delay 550
+                }
+            }
+
+            pointer {
+                scroll_factor 1
+                # map_to rect, 0, 0, 200, 200
+            }
+
+            libinput {
+                natural_scroll true
+                # this could be two_finger, edge, no_scroll or on_button_down
+                scroll_method two_finger
+                tap_to_click true
+                click_method clickfinger
+                disable_while_typing true
+                accel_profile flat
+                accel_speed 1.2
+            }
+        }
+    }
+
+    rules [
+        any, default
+    ]
+}

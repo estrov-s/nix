@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+set -euo pipefail
+host="${1:?usage: new-host <hostname>}"
+cd "$(dirname "$0")/.."
+
+mkdir -p "hosts/$host/configs"
+
+[ -f "hosts/$host/default.nix" ] || cat > "hosts/$host/default.nix" <<'EOF'
+{ config, pkgs, ... }:
+
+{
+  imports = [ ./hardware-configuration.nix ];
+
+  boot.loader.grub = {
+    enable = true;
+    device = "/dev/sda";   # adjust, or switch to systemd-boot for UEFI
+  };
+
+  system.stateVersion = "26.11";   # the release first installed on that machine
+}
+EOF
+
+[ -f "home/$host.nix" ] || cat > "home/$host.nix" <<'EOF'
+{ ... }:
+
+{
+  imports = [ ./common.nix ];
+
+  home.stateVersion = "26.11";
+}
+EOF
+
+echo "Next, on the new machine:"
+echo "  nixos-generate-config --show-hardware-config > hosts/$host/hardware-configuration.nix"
+echo "Then: git add -A, and build with --flake .#$host"
