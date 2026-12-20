@@ -75,6 +75,10 @@ keybinds [
     none, XF86AudioLowerVolume, launch, wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
     none, XF86AudioMute, launch, wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
 
+    none, XF86AudioPlay, launch, playerctl play-pause
+    none, XF86AudioNext, launch, playerctl next
+    none, XF86AudioPrev, launch, playerctl previous
+
     super, h, moveFocus, Left
     super, l, moveFocus, Right
     super, j, moveFocus, Down
