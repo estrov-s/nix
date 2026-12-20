@@ -22,9 +22,8 @@
   nix.settings = {
     max-jobs = 2;
     cores = 1;
+    trusted-users = [ "root" "thief" ];
   };
-
-  nix.trustedUsers = [ "root" "thief" ];
 
   
   environment.systemPackages = with pkgs; [
