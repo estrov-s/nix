@@ -31,6 +31,9 @@ else
 		echo "warn: $X201 unreachable — building from the local tree" >&2
 fi
 
+echo "==> Pushing repo to origin"
+git -C "$REPO" push origin master || echo "warn: push to origin failed" >&2
+
 git -C "$REPO" status --short || true
 
 echo "==> Building X201 toplevel from $REPO"
