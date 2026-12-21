@@ -3,19 +3,24 @@
 {
   imports = [ ./hardware-configuration.nix ];
 
-  fileSystems."/boot/efi" = {
-    device = "/dev/disk/by-uuid/3B8B-198E";
-    fsType = "vfat";
+  
+  
+  boot.loader = {
+    grub = {
+      enable = true;
+      efiSupport = true;
+      devices = [ "nodev" ];
+      configurationLimit = 50;
+    };
+  
+    efi = {
+      efiSysMountPoint = "/boot";
+      canTouchEfiVariables = true;
+    };
+  
+    systemd-boot.enable = false;
   };
   
-  boot.loader.efi.efiSysMountPoint = "/boot/efi";
-  
-  boot.loader.grub = {
-    enable = true;
-    device = "nodev";
-    efiSupport = true;
-  };
-
   boot.plymouth.enable = true;
 
   services.xserver.xkb = {

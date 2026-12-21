@@ -63,7 +63,7 @@
     nerd-fonts.jetbrains-mono
   ];
 
-  boot.loader.grub.configurationLimit = 100;
+  boot.loader.grub.configurationLimit = lib.mkDefault 100;
 
   services.greetd = {
     enable = true;

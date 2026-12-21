@@ -14,32 +14,32 @@
   boot.extraModulePackages = [ ];
 
   fileSystems."/" =
-    { device = "/dev/disk/by-uuid/59d0527e-725e-4219-9c0b-935bd84adbe9";
+    { device = "/dev/disk/by-uuid/62b408df-0782-4d9d-8115-cf209f91b1b8";
       fsType = "btrfs";
-    };
-
-  fileSystems."/nix" =
-    { device = "/dev/disk/by-uuid/59d0527e-725e-4219-9c0b-935bd84adbe9";
-      fsType = "btrfs";
-      options = [ "subvol=nix" ];
     };
 
   fileSystems."/home" =
-    { device = "/dev/disk/by-uuid/59d0527e-725e-4219-9c0b-935bd84adbe9";
+    { device = "/dev/disk/by-uuid/62b408df-0782-4d9d-8115-cf209f91b1b8";
       fsType = "btrfs";
       options = [ "subvol=home" ];
     };
 
+  fileSystems."/nix" =
+    { device = "/dev/disk/by-uuid/62b408df-0782-4d9d-8115-cf209f91b1b8";
+      fsType = "btrfs";
+      options = [ "subvol=nix" ];
+    };
+
   fileSystems."/boot" =
-    { device = "/dev/disk/by-uuid/4A90-0951";
+    { device = "/dev/disk/by-uuid/845A-EE46";
       fsType = "vfat";
       options = [ "fmask=0077" "dmask=0077" ];
     };
 
   swapDevices =
-    [ { device = "/dev/disk/by-uuid/be518128-819f-4212-b1fe-c84d4ba3662a"; }
+    [ { device = "/dev/disk/by-uuid/af43da7c-1319-4525-8d49-bb1f55facdd9"; }
     ];
-
+  hardware.graphics.enable=true;
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
 }
