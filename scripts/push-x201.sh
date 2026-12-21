@@ -11,14 +11,24 @@ X201="${X201_HOST:-thief@192.168.4.34}"
 # nix may not be on the PATH of a non-interactive shell
 NIX="$(command -v nix || echo /nix/var/nix/profiles/default/bin/nix)"
 
+git -C "$REPO" remote get-url x201 >/dev/null 2>&1 || \
+	git -C "$REPO" remote add x201 "$X201:nixos"
+
 echo "==> Pulling repo from $X201"
-# -u: skip files that are already newer locally, so edits made here are not
-#     clobbered by older copies on the X201 (and vice versa).
-# .git and *.bak are excluded: local history and backups stay untouched.
-if rsync -au --exclude='.git' --exclude='*.bak' "$X201:nixos/" "$REPO/"; then
-	echo "==> Repo synced from $X201"
+# git-over-ssh carries real commits (and their history); ff-only merge so a
+# diverged history never leaves the tree in a conflicted state.
+if git -C "$REPO" fetch x201 master; then
+	if git -C "$REPO" merge --ff-only x201/master; then
+		echo "==> Repo synced from $X201"
+	else
+		echo "warn: histories diverged — merge/rebase x201/master manually;" >&2
+		echo "      building from the local tree" >&2
+	fi
 else
-	echo "warn: $X201 unreachable — building from the local tree" >&2
+	# fallback: copy plain files (picks up uncommitted edits on the X201 too)
+	echo "warn: fetch failed — falling back to rsync" >&2
+	rsync -au --exclude='.git' --exclude='*.bak' "$X201:nixos/" "$REPO/" ||
+		echo "warn: $X201 unreachable — building from the local tree" >&2
 fi
 
 git -C "$REPO" status --short || true
