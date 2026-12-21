@@ -4,7 +4,7 @@ let
   runtimeLibs = with pkgs; [
     wayland libxkbcommon libGL vulkan-loader
     libayatana-appindicator gtk3 webkitgtk_4_1
-    xorg.libX11 xorg.libXcursor xorg.libXi xorg.libXrandr
+    libx11 libxcursor libxi libxrandr
   ];
 
   ytm-rs = pkgs.rustPlatform.buildRustPackage {
