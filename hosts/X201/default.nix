@@ -58,6 +58,7 @@
 	desktop-file-utils
 	glib-networking
 	appimage-run
+	cmatrix
   ];
   programs.nix-ld = {
     enable = true;
