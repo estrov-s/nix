@@ -42,4 +42,15 @@
   hardware.graphics.enable=true;
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
+  services.xserver.videoDrivers = [ "nvidia" ];
+  hardware.nvidia.open = false;  
+  hardware.nvidia.prime = {
+    offload = {
+      enable = true;
+      enableOffloadCmd = true;
+    };
+    amdgpuBusId = "PCI:1@0:0:0";
+    nvidiaBusId = "PCI:5@0:0:0";
+    # Use amdgpuBusId instead of intelBusId for AMD iGPUs
+   };
 }
