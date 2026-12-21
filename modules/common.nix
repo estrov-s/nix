@@ -22,11 +22,11 @@
     LC_TIME = "en_IE.UTF-8";
   };
 
-  services.xserver.xkb = {
+  services.xserver.xkb = lib.mkDefault {
     layout = "gb";
     variant = "";
   };
-  console.keyMap = "uk";
+  console.keyMap = lib.mkDefault "uk";
 
   users.users."thief" = {
     isNormalUser = true;
@@ -63,7 +63,7 @@
     nerd-fonts.jetbrains-mono
   ];
 
-  boot.loader.grub.configurationLimit = 10;
+  boot.loader.grub.configurationLimit = 100;
 
   services.greetd = {
     enable = true;

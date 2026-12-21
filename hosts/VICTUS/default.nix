@@ -16,6 +16,14 @@
     efiSupport = true;
   };
 
+  boot.plymouth.enable = true;
+
+  services.xserver.xkb = {
+    layout = "us";
+    variant = "";
+  };
+  console.keyMap = "us";
+
   swapDevices = [
     {
       device = "/var/lib/swapfile";
@@ -23,8 +31,11 @@
     }
   ];
 
+  systemd.defaultUnit = "graphical.target";
+  programs.niri.enable = true;
+  
+  
   environment.systemPackages = with pkgs; [
-  	niri
   	kitty
   	fuzzel
   	librewolf
