@@ -1,7 +1,7 @@
 { config, pkgs, ... }:
 
 {
-  imports = [ ./hardware-configuration.nix ./ytm-rs.nix ];
+  imports = [ ./hardware-configuration.nix ../../flakes/ytm-rs.nix ];
 
   boot.loader.grub = {
     enable = true;

@@ -1,9 +1,8 @@
 { config, pkgs, inputs, lib, ... }:
 
 {
+  imports = [ ../flakes/valhalla-dots.nix ];
 
-  
-  
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
   nixpkgs.config.allowUnfree = true;
 
@@ -61,15 +60,9 @@
     noto-fonts
     noto-fonts-color-emoji
     nerd-fonts.jetbrains-mono
-
-    (pkgs.runCommand "valhalla-fonts" {} ''
-        mkdir -p $out/share/fonts/truetype
-        cp ${inputs.valhalla-dots}/fonts/*.ttf $out/share/fonts/truetype/
-    '')
   ];
 
-  boot.loader.grub.theme = lib.mkDefault (inputs.valhalla-dots + "/grub/valhalla");
-  boot.loader.grub.configurationLimit = 10;  
+  boot.loader.grub.configurationLimit = 10;
 
   services.greetd = {
     enable = true;
