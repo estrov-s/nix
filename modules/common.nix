@@ -40,6 +40,7 @@
      micro 
      git
      brightnessctl
+     btop
    ];
 
   nix.gc = {
