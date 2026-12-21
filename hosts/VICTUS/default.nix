@@ -36,6 +36,7 @@
     }
   ];
 
+  nixpkgs.config.allowUnfree = true;
   systemd.defaultUnit = "graphical.target";
   programs.niri.enable = true;
   
