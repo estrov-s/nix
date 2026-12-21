@@ -39,6 +39,7 @@
   environment.systemPackages = with pkgs; [
      micro 
      git
+     brightnessctl
    ];
 
   nix.gc = {
