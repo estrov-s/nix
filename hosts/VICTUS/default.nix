@@ -55,6 +55,8 @@
   	ffmpeg
   	playerctl
   	appimage-run
+  	pciutils
+  	upower
   ];
 
   system.stateVersion = "26.11";   # the release first installed on that machine
