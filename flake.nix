@@ -13,6 +13,10 @@
       url = "github:grapedjuice/ytm-rs";
       flake = false;
     };
+    omen-space = {
+      url = "github:omenspace/omen-space";
+      inputs.nixpkgs.follows = "nixpkgs";
+   };
   };
 
   outputs = { self, nixpkgs, home-manager, ... }@inputs:

@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, pkgs, inputs, ... }:
 
 let
   sunbirdPackages = import ../../flakes/sunbird.nix {
@@ -9,7 +9,7 @@ in
 {
 
 
-  imports = [ ./hardware-configuration.nix ../../flakes/ytm-rs.nix];
+  imports = [ ./hardware-configuration.nix ../../flakes/ytm-rs.nix ../../flakes/omenspace.nix inputs.omen-space.nixosModules.default ];
 
   
   
@@ -57,10 +57,13 @@ in
       };
     };
   };
-
+  users.users.thief.extraGroups = [
+      "omen-hw"
+  ];
   nixpkgs.config.allowUnfree = true;
   systemd.defaultUnit = "graphical.target";
   services.upower.enable = true;
+  programs.omen-space.enable = true;
   services.blueman.enable = true;
   programs.niri.enable = true;
   

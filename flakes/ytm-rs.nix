@@ -24,6 +24,11 @@ let
       sqlite
     ];
 
+    postInstall = ''
+      install -Dm644 ${inputs.ytm-rs}/linux/ytm-rs.desktop \
+        $out/share/applications/ytm-rs.desktop
+    '';
+
     postFixup = ''
       wrapProgram $out/bin/ytm-rs \
         --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath runtimeLibs} \
