@@ -58,23 +58,26 @@ in
     gtk3
     libGL
   
-    # X11 / Wayland
-    libxkbcommon
+    # Wayland / Niri
     wayland
+    wayland-protocols
+    libxkbcommon
+  
+    # X11 compatibility
     libx11
     libxcb
-    libxcursor
-    libxrandr
-    libxi
-    libxrender
-    libxscrnsaver
-    libxtst
+    libXcursor
+    libXrandr
+    libXi
+    libXrender
+    libXScrnSaver
+    libXtst
   
-    # Audio
+    # Audio and other dependencies
     alsa-lib
-    libpulseaudio
     dbus
     openssl
+    libpulseaudio
   ];
   environment.systemPackages = with pkgs; [
   	kitty
@@ -91,8 +94,11 @@ in
   	playerctl
   	appimage-run
   	pciutils
+  	
   	sunbirdPackages.packages.${pkgs.stdenv.hostPlatform.system}.sunbird
   	sunbirdPackages.packages.${pkgs.stdenv.hostPlatform.system}.sunbirdInstaller
+
+  	gst_all_1.gstreamer
   ];
 
   system.stateVersion = "26.11";   # the release first installed on that machine
