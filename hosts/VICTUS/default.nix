@@ -94,6 +94,7 @@ in
   	playerctl
   	appimage-run
   	pciutils
+  	fastfetch
   	
   	sunbirdPackages.packages.${pkgs.stdenv.hostPlatform.system}.sunbird
   	sunbirdPackages.packages.${pkgs.stdenv.hostPlatform.system}.sunbirdInstaller
