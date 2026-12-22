@@ -1,0 +1,4 @@
+[hydra-launcher]
+src.github = "hydralauncher/hydra"
+src.prefix = "v"
+fetch.url = "https://github.com/hydralauncher/hydra/releases/download/v$ver/hydralauncher-$ver.AppImage"

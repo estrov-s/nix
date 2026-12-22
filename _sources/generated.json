@@ -1,0 +1,17 @@
+{
+    "hydra-launcher": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "hydra-launcher",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-2NxZVH9U6tjem/yPz870q0gY86ccmqa6YemXbUXcPdE=",
+            "type": "url",
+            "url": "https://github.com/hydralauncher/hydra/releases/download/v4.4.3/hydralauncher-4.4.3.AppImage"
+        },
+        "version": "4.4.3"
+    }
+}

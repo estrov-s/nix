@@ -9,7 +9,12 @@ in
 {
 
 
-  imports = [ ./hardware-configuration.nix ../../flakes/ytm-rs.nix ../../flakes/omenspace.nix inputs.omen-space.nixosModules.default ];
+  imports = [ ./hardware-configuration.nix 
+  			  ../../flakes/ytm-rs.nix
+  			  ../../flakes/omenspace.nix
+			  ../../flakes/hydra.nix
+  			  inputs.omen-space.nixosModules.default
+  			   ];
 
   
   
@@ -68,6 +73,7 @@ in
   programs.omen-space.enable = true;
   programs.steam.enable = true;
   programs.gamemode.enable = true;
+  programs.hydra-launcher.enable = true;
   
   programs.nix-ld.enable = true;
   programs.nix-ld.libraries = with pkgs; [
@@ -117,6 +123,7 @@ in
   	jq
   	protonplus
   	prismlauncher
+  	nvfetcher
   	
   	sunbirdPackages.packages.${pkgs.stdenv.hostPlatform.system}.sunbird
   	sunbirdPackages.packages.${pkgs.stdenv.hostPlatform.system}.sunbirdInstaller
