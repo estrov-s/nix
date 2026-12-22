@@ -44,6 +44,20 @@ in
     }
   ];
 
+  home-manager.users.thief = {
+    programs.librewolf = {
+      enable = true;
+      # Enable WebGL, cookies and history
+      settings = {
+        "webgl.disabled" = false;
+        "privacy.resistFingerprinting" = false;
+        "privacy.clearOnShutdown.history" = false;
+        "privacy.clearOnShutdown.cookies" = false;
+        "network.cookie.lifetimePolicy" = 0;
+      };
+    };
+  };
+
   nixpkgs.config.allowUnfree = true;
   systemd.defaultUnit = "graphical.target";
   services.upower.enable = true;
@@ -82,7 +96,6 @@ in
   environment.systemPackages = with pkgs; [
   	kitty
   	fuzzel
-  	librewolf
   	xwayland-satellite
   	kdePackages.dolphin
   	btop
