@@ -124,6 +124,9 @@ in
   	protonplus
   	prismlauncher
   	nvfetcher
+  	qdiskinfo
+  	qdirstat
+  	smartmontools
   	
   	sunbirdPackages.packages.${pkgs.stdenv.hostPlatform.system}.sunbird
   	sunbirdPackages.packages.${pkgs.stdenv.hostPlatform.system}.sunbirdInstaller

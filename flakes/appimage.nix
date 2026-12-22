@@ -15,7 +15,7 @@ let
   version = entry.version;
   src = entry.src;
 
-  appimageContents = pkgs.appimageTools.extractType2 { inherit pname version src; };
+  appimageContents = pkgs.appimageTools.extract { inherit pname version src; };
 
   wrappedPkg = pkgs.appimageTools.wrapType2 {
     inherit pname version src extraPkgs;
