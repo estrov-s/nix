@@ -53,4 +53,17 @@
     nvidiaBusId = "PCI:5@0:0:0";
     # Use amdgpuBusId instead of intelBusId for AMD iGPUs
    };
+   hardware.bluetooth = {
+     enable = true;
+     powerOnBoot = true;
+   
+     settings = {
+       General = {
+         Experimental = true;
+       };
+       Policy = {
+         AutoEnable = true;
+       };
+     };
+   };
 }
