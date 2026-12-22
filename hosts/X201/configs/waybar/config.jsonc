@@ -85,7 +85,7 @@
   },
 
   "image#microphone": {
-    "path": "/home/karasevuy/icons/microphone.png",
+    "path": "/home/thief/icons/microphone.png",
     "size": 13,
     "on-click": "flatpak run com.saivert.pwvucontrol",
     "on-click-right": "wpctl set-mute @DEFAULT_SOURCE@ toggle",
@@ -94,7 +94,7 @@
   },
 
   "image#audio": {
-    "path": "/home/karasevuy/icons/audio.png",
+    "path": "/home/thief/icons/audio.png",
     "size": 13,
     "on-click": "flatpak run com.saivert.pwvucontrol",
     "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",

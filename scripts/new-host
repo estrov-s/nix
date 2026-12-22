@@ -1,30 +1,45 @@
 #!/usr/bin/env bash
 set -euo pipefail
-host="${1:?usage: new-host <hostname>}"
+usage="usage: new-host <hostname> [uefi|bios]"
+host="${1:?$usage}"
+firmware="${2:-uefi}"
+
+case "$firmware" in
+  uefi)
+    bootloader='  boot.loader.grub = {
+    enable = true;
+    efiSupport = true;
+    device = "nodev";
+  };
+  boot.loader.efi.canTouchEfiVariables = true;' ;;
+  bios)
+    bootloader='  boot.loader.grub = {
+    enable = true;
+    device = "/dev/sda";   # adjust to the install disk
+  };' ;;
+  *) echo "$usage" >&2; exit 1 ;;
+esac
 cd "$(dirname "$0")/.."
 
 mkdir -p "hosts/$host/configs"
 
-[ -f "hosts/$host/default.nix" ] || cat > "hosts/$host/default.nix" <<'EOF'
+[ -f "hosts/$host/default.nix" ] || cat > "hosts/$host/default.nix" <<EOF
 { config, pkgs, ... }:
 
 {
   imports = [ ./hardware-configuration.nix ];
 
-  boot.loader.grub = {
-    enable = true;
-    device = "/dev/sda";   # adjust, or switch to systemd-boot for UEFI
-  };
+$bootloader
 
   system.stateVersion = "26.11";   # the release first installed on that machine
 }
 EOF
 
-[ -f "home/$host.nix" ] || cat > "home/$host.nix" <<'EOF'
+[ -f "hosts/$host/home.nix" ] || cat > "hosts/$host/home.nix" <<'EOF'
 { ... }:
 
 {
-  imports = [ ./common.nix ];
+  imports = [ ../../home/common.nix ];
 
   home.stateVersion = "26.11";
 }

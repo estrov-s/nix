@@ -1,16 +1,26 @@
-{ config, lib, hostname, ... }:
+{ config, lib, hostname, flakeDir, ... }:
 
 let
-  repo = "${config.home.homeDirectory}/nixos";
+  root = ../.;
 
-  # dir is relative to the repo root
+  # Discover directories and link each one into ~/.config
   linkDir = dir:
-    lib.optionalAttrs (builtins.pathExists (../. + "/${dir}"))
-      (lib.mapAttrs (name: _: {
-        source = config.lib.file.mkOutOfStoreSymlink "${repo}/${dir}/${name}";
-      }) (builtins.readDir (../. + "/${dir}")));
+    let
+      path = root + "/${dir}";
+    in
+    lib.optionalAttrs (builtins.pathExists path)
+      (lib.mapAttrs'
+        (name: type:
+          lib.nameValuePair name {
+            source = config.lib.file.mkOutOfStoreSymlink
+              "${flakeDir}/${dir}/${name}";
+          })
+        (lib.filterAttrs
+          (name: type: type == "directory")
+          (builtins.readDir path)));
 in
 {
   xdg.configFile =
-    linkDir "configs/common" // linkDir "hosts/${hostname}/configs";
+    linkDir "configs/common"
+    // linkDir "hosts/${hostname}/configs";
 }

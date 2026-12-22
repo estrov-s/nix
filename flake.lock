@@ -1,5 +1,26 @@
 {
   "nodes": {
+    "flake-parts": {
+      "inputs": {
+        "nixpkgs-lib": [
+          "nur",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1733312601,
+        "narHash": "sha256-4pDvzqnegAfRkPwO3wmwBhVi/Sye1mzps0zHWYnP88c=",
+        "owner": "hercules-ci",
+        "repo": "flake-parts",
+        "rev": "205b12d8b7cd4802fbcb8e8ef6a0f1408781a4f9",
+        "type": "github"
+      },
+      "original": {
+        "owner": "hercules-ci",
+        "repo": "flake-parts",
+        "type": "github"
+      }
+    },
     "flake-utils": {
       "inputs": {
         "systems": "systems"
@@ -25,11 +46,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797920665,
-        "narHash": "sha256-yZuW6rHmTeupJsav/wrLQDd98EelpRHY67BN71h4G/A=",
+        "lastModified": 1797947730,
+        "narHash": "sha256-k43TF/UcOVGea9bDjoanhevvhwjc2xe+JACCdN8cMys=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "69436795f4d77a0db0af50be012a19f746a44517",
+        "rev": "2bceff1495c3d01fd16f646361c7916b4c1a577c",
         "type": "github"
       },
       "original": {
@@ -54,6 +75,27 @@
         "type": "github"
       }
     },
+    "nur": {
+      "inputs": {
+        "flake-parts": "flake-parts",
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797956075,
+        "narHash": "sha256-4qgxO1NGcE2n63x9lReMRknQi6loZQHBNf0Tsn3OBOk=",
+        "owner": "nix-community",
+        "repo": "NUR",
+        "rev": "f158c71a6a2bcf7de8a444d53bc447560a1c01f9",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "repo": "NUR",
+        "type": "github"
+      }
+    },
     "omen-space": {
       "inputs": {
         "flake-utils": "flake-utils",
@@ -62,11 +104,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797878815,
-        "narHash": "sha256-7MSmeZ3f/ER5ryw3tUQpwA6G/vNrut0OCvd9aqHlNtk=",
+        "lastModified": 1797940004,
+        "narHash": "sha256-ISf5XYxM8+HoAo71CE9QIcED52k4fC3KginbMXpR+tU=",
         "owner": "omenspace",
         "repo": "omen-space",
-        "rev": "682d504cf103cd8e9c8932724b19476cd44cf24f",
+        "rev": "b22f070d8dead51dc00d26beb7962eda65321d83",
         "type": "github"
       },
       "original": {
@@ -79,6 +121,7 @@
       "inputs": {
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs",
+        "nur": "nur",
         "omen-space": "omen-space",
         "valhalla-dots": "valhalla-dots",
         "ytm-rs": "ytm-rs"

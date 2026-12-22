@@ -1,7 +1,7 @@
-{ config, pkgs, ... }:
+{ config, pkgs, username, ... }:
 
 {
-  imports = [ ./hardware-configuration.nix ../../flakes/ytm-rs.nix ];
+  imports = [ ./hardware-configuration.nix ../../modules/desktop.nix ../../modules/ytm-rs.nix ];
 
   boot.loader.grub = {
     enable = true;
@@ -22,7 +22,7 @@
   nix.settings = {
     max-jobs = 2;
     cores = 1;
-    trusted-users = [ "root" "thief" ];
+    trusted-users = [ "root" username ];
   };
 
   
@@ -32,32 +32,21 @@
     river
     river-channel
     rhine
-    fuzzel
     grim
     slurp
     niri
     alacritty
-    xwayland-satellite
     swaybg
-    kdePackages.dolphin
     wl-clipboard
     wayneko
     brotli
-	btop
-	tree
-	brightnessctl
 	swaylock
 	mako
-	swayidle
 	waybar
-	wireplumber
-	ffmpeg
-	playerctl
 	(python3.withPackages (ps: [ ps.requests ]))
 	sublime4
 	desktop-file-utils
 	glib-networking
-	appimage-run
 	cmatrix
   ];
   programs.nix-ld = {
@@ -75,11 +64,10 @@
       libxkbcommon
     ];
   };
- users.users.thief.openssh.authorizedKeys.keys = [
+ users.users.${username}.openssh.authorizedKeys.keys = [
  	"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOLbz6XBVnYfaNbk63bFz6chC9PqviLfUPdjkNwtJeGi thief@ARCH-TMAIN"
  ];
  
-  programs.niri.enable = true;
   services.tlp.enable = true;
   
   services.displayManager.sessionPackages = [

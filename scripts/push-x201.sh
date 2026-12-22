@@ -2,17 +2,20 @@
 # Sync the nixos repo from the X201, build the X201 system closure here,
 # and push the closure back to the X201 (delta only).
 # Afterwards, on the X201 run:
-#   sudo nixos-rebuild switch --flake ~/nixos#X201
+#   sudo nixos-rebuild switch --flake <repo>#X201
 set -euo pipefail
 
 REPO="$(dirname "$(readlink -f "$0")")/.."
-X201="${X201_HOST:-thief@192.168.4.34}"
-
 # nix may not be on the PATH of a non-interactive shell
 NIX="$(command -v nix || echo /nix/var/nix/profiles/default/bin/nix)"
 
+# Username and repo location are defined once, in flake.nix
+FLAKE_USER="$("$NIX" eval --raw "$REPO#lib.username")"
+FLAKE_DIR="$("$NIX" eval --raw "$REPO#lib.flakeDir")"
+X201="${X201_HOST:-$FLAKE_USER@192.168.4.34}"
+
 git -C "$REPO" remote get-url x201 >/dev/null 2>&1 || \
-	git -C "$REPO" remote add x201 "$X201:nixos"
+	git -C "$REPO" remote add x201 "$X201:$FLAKE_DIR"
 
 echo "==> Pulling repo from $X201"
 # git-over-ssh carries real commits (and their history); ff-only merge so a
@@ -27,7 +30,7 @@ if git -C "$REPO" fetch x201 master; then
 else
 	# fallback: copy plain files (picks up uncommitted edits on the X201 too)
 	echo "warn: fetch failed — falling back to rsync" >&2
-	rsync -au --exclude='.git' --exclude='*.bak' "$X201:nixos/" "$REPO/" ||
+	rsync -au --exclude='.git' --exclude='*.bak' "$X201:$FLAKE_DIR/" "$REPO/" ||
 		echo "warn: $X201 unreachable — building from the local tree" >&2
 fi
 
@@ -43,4 +46,4 @@ echo "==> Pushing closure to $X201"
 "$NIX" copy --to "ssh://$X201" "$TOPLEVEL"
 
 echo "==> Done. On the X201 run:"
-echo "    sudo nixos-rebuild switch --flake ~/nixos#X201"
+echo "    sudo nixos-rebuild switch --flake $FLAKE_DIR#X201"

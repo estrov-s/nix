@@ -1,23 +1,20 @@
-{ config, pkgs, inputs, ... }:
+{ config, pkgs, inputs, username, ... }:
 
 let
-  sunbirdPackages = import ../../flakes/sunbird.nix {
+  sunbirdPackages = import ../../packages/sunbird.nix {
     inherit pkgs;
   };
 
-in 
+in
 {
+  imports = [
+    ./hardware-configuration.nix
+    ../../modules/desktop.nix
+    ../../modules/gaming.nix
+    ../../modules/ytm-rs.nix
+    ../../modules/omen-space.nix
+  ];
 
-
-  imports = [ ./hardware-configuration.nix 
-  			  ../../flakes/ytm-rs.nix
-  			  ../../flakes/omenspace.nix
-			  ../../flakes/hydra.nix
-  			  inputs.omen-space.nixosModules.default
-  			   ];
-
-  
-  
   boot.loader = {
     grub = {
       enable = true;
@@ -49,33 +46,14 @@ in
     }
   ];
 
-  home-manager.users.thief = {
-    programs.librewolf = {
-      enable = true;
-      # Enable WebGL, cookies and history
-      settings = {
-        "webgl.disabled" = false;
-        "privacy.resistFingerprinting" = false;
-        "privacy.clearOnShutdown.history" = false;
-        "privacy.clearOnShutdown.cookies" = false;
-        "network.cookie.lifetimePolicy" = 0;
-      };
-    };
-  };
-  users.users.thief.extraGroups = [
+  users.users.${username}.extraGroups = [
       "omen-hw"
   ];
-  nixpkgs.config.allowUnfree = true;
   systemd.defaultUnit = "graphical.target";
   services.upower.enable = true;
   services.blueman.enable = true;
-  programs.niri.enable = true;
   programs.omen-space.enable = true;
-  programs.steam.enable = true;
-  programs.gamemode.enable = true;
-  programs.hydra-launcher.enable = true;
   
-  programs.nix-ld.enable = true;
   programs.nix-ld.libraries = with pkgs; [
     stdenv.cc.cc
     zlib
@@ -106,23 +84,11 @@ in
   ];
   environment.systemPackages = with pkgs; [
   	kitty
-  	fuzzel
-  	xwayland-satellite
-  	kdePackages.dolphin
-  	btop
-  	tree
-  	swayidle
   	noctalia
-  	wireplumber
-  	ffmpeg
-  	playerctl
-  	appimage-run
   	pciutils
   	fastfetch
   	ryzenadj
   	jq
-  	protonplus
-  	prismlauncher
   	nvfetcher
   	qdiskinfo
   	qdirstat

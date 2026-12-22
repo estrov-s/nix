@@ -10,7 +10,7 @@
   extraPkgs ? (_: [ ]),
 }:
 let
-  sources = pkgs.callPackage ../_sources/generated.nix { };
+  sources = pkgs.callPackage ./_sources/generated.nix { };
   entry = sources.${sourceKey};
   version = entry.version;
   src = entry.src;

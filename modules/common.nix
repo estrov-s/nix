@@ -1,7 +1,7 @@
-{ config, pkgs, inputs, lib, ... }:
+{ config, pkgs, inputs, lib, username, ... }:
 
 {
-  imports = [ ../flakes/valhalla-dots.nix ];
+  imports = [ ./valhalla.nix ];
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
   nixpkgs.config.allowUnfree = true;
@@ -28,7 +28,7 @@
   };
   console.keyMap = lib.mkDefault "uk";
 
-  users.users."thief" = {
+  users.users.${username} = {
     isNormalUser = true;
     description = "Thief";
     extraGroups = [ "networkmanager" "wheel" ];
