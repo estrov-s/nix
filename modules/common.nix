@@ -35,12 +35,16 @@
   };
 
   services.openssh.enable = true;
-
+  services.upower.enable = true; 
   environment.systemPackages = with pkgs; [
      micro 
      git
      brightnessctl
      btop
+     smartmontools
+     jq
+     fastfetch
+     nvfetcher
    ];
 
   nix.gc = {

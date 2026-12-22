@@ -53,6 +53,7 @@ in
   services.upower.enable = true;
   services.blueman.enable = true;
   programs.omen-space.enable = true;
+  programs.ytm-rs.enable = true;
   
   programs.nix-ld.libraries = with pkgs; [
     stdenv.cc.cc
@@ -86,13 +87,9 @@ in
   	kitty
   	noctalia
   	pciutils
-  	fastfetch
   	ryzenadj
-  	jq
-  	nvfetcher
   	qdiskinfo
   	qdirstat
-  	smartmontools
   	
   	sunbirdPackages.packages.${pkgs.stdenv.hostPlatform.system}.sunbird
   	sunbirdPackages.packages.${pkgs.stdenv.hostPlatform.system}.sunbirdInstaller

@@ -2,3 +2,8 @@
 src.github = "hydralauncher/hydra"
 src.prefix = "v"
 fetch.url = "https://github.com/hydralauncher/hydra/releases/download/v$ver/hydralauncher-$ver.AppImage"
+
+[ytm-rs]
+src.github = "grapedjuice/ytm-rs"
+src.prefix = "v"
+fetch.url = "https://github.com/grapedjuice/ytm-rs/releases/download/v$ver/aeri-$ver-linux-x86_64.AppImage"

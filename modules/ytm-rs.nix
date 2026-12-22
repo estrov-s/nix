@@ -1,7 +1,12 @@
 { pkgs, lib, inputs, ... }:
 
 {
-  environment.systemPackages = [
-    (import ../packages/ytm-rs.nix { inherit pkgs lib; src = inputs.ytm-rs; })
+  imports = [
+  	(import ../packages/appimage.nix { inherit pkgs lib; } {
+  	      sourceKey = "ytm-rs";
+  	      pname = "ytm-rs";
+  	      description = "Youtube Music";
+  	      desktopName = "ytm-rs.desktop";
+  	    })
   ];
 }

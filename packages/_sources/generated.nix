@@ -14,4 +14,12 @@
       sha256 = "sha256-2NxZVH9U6tjem/yPz870q0gY86ccmqa6YemXbUXcPdE=";
     };
   };
+  ytm-rs = {
+    pname = "ytm-rs";
+    version = "0.5.0";
+    src = fetchurl {
+      url = "https://github.com/grapedjuice/ytm-rs/releases/download/v0.5.0/aeri-0.5.0-linux-x86_64.AppImage";
+      sha256 = "sha256-Ur3W/1pliT9Eo6qln1Yzt2lYUzxn1z/dAAsp9tQ/4jE=";
+    };
+  };
 }
