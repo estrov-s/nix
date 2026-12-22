@@ -25,7 +25,7 @@
     trusted-users = [ "root" username ];
   };
 
-  
+  programs.ytm-rs.enable = true;
   environment.systemPackages = with pkgs; [
     wget
     librewolf
@@ -49,21 +49,34 @@
 	glib-networking
 	cmatrix
   ];
-  programs.nix-ld = {
-    enable = true;
-    libraries = with pkgs; [
-      stdenv.cc.cc.lib
-      webkitgtk_4_1
-      gtk3
-      cairo
-      gdk-pixbuf
-      libsoup_3
+  programs.nix-ld.libraries = with pkgs; [
+      stdenv.cc.cc
+      zlib
       glib
-      dbus
-      alsa-lib
+      gtk3
+      libGL
+    
+      # Wayland / Niri
+      wayland
+      wayland-protocols
       libxkbcommon
+    
+      # X11 compatibility
+      libx11
+      libxcb
+      libXcursor
+      libXrandr
+      libXi
+      libXrender
+      libXScrnSaver
+      libXtst
+    
+      # Audio and other dependencies
+      alsa-lib
+      dbus
+      openssl
+      libpulseaudio
     ];
-  };
  users.users.${username}.openssh.authorizedKeys.keys = [
  	"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOLbz6XBVnYfaNbk63bFz6chC9PqviLfUPdjkNwtJeGi thief@ARCH-TMAIN"
  ];
