@@ -63,9 +63,11 @@ in
   nixpkgs.config.allowUnfree = true;
   systemd.defaultUnit = "graphical.target";
   services.upower.enable = true;
-  programs.omen-space.enable = true;
   services.blueman.enable = true;
   programs.niri.enable = true;
+  programs.omen-space.enable = true;
+  programs.steam.enable = true;
+  programs.gamemode.enable = true;
   
   programs.nix-ld.enable = true;
   programs.nix-ld.libraries = with pkgs; [
@@ -111,6 +113,10 @@ in
   	appimage-run
   	pciutils
   	fastfetch
+  	ryzenadj
+  	jq
+  	protonplus
+  	prismlauncher
   	
   	sunbirdPackages.packages.${pkgs.stdenv.hostPlatform.system}.sunbird
   	sunbirdPackages.packages.${pkgs.stdenv.hostPlatform.system}.sunbirdInstaller
