@@ -17,7 +17,10 @@
 
   outputs = { self, nixpkgs, home-manager, ... }@inputs:
     let
-      mkHost = hostname: system: nixpkgs.lib.nixosSystem {
+      system = "x86_64-linux";
+      pkgs = import nixpkgs { inherit system; };
+      
+      mkHost = hostname: nixpkgs.lib.nixosSystem {
         inherit system;
         specialArgs = { inherit hostname inputs; };
         modules = [
@@ -36,8 +39,8 @@
       };
     in {
       nixosConfigurations =
-        nixpkgs.lib.mapAttrs (name: _: mkHost name "x86_64-linux")
+        nixpkgs.lib.mapAttrs (name: _: mkHost name)
           (nixpkgs.lib.filterAttrs (_: type: type == "directory")
             (builtins.readDir ./hosts));
-    };
+    } // import ./flakes/sunbird.nix {inherit pkgs;};
 }
