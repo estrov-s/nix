@@ -29,7 +29,7 @@ data = {}
 players = get_players()
 
 if not players:
-    data["text"] = "Please, select a song"
+    data["text"] = "♪ no track"
     data["class"] = "stopped"
 else:
     # прочитаем кэш (если есть)
@@ -65,11 +65,11 @@ else:
 
     status = get_status(chosen)
     meta = get_metadata(chosen)
-    data["text"] = meta if meta else "Please, select a song"
+    data["text"] = meta if meta else "♪ no track"
     data["text"] = data["text"].replace("&", "&amp;")
     data["class"] = status
 
-# Обновляем арт/waybar
+# refresh the album-art module (signal 10) when the track changes
 subprocess.run(["pkill", "-RTMIN+10", "waybar"], check=False)
 
 print(json.dumps(data))

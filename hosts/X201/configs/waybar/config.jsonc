@@ -9,7 +9,6 @@
 
   "modules-left": [
     "hyprland/workspaces",
-  //  "custom/weather",
     "custom/cyberpunk-text",
   ],
   "modules-center": [
@@ -36,14 +35,6 @@
     "all-outputs": false,
     "active-only": false,
     "tooltip": false,
-  },
-
-  "custom/weather": {
-    "format": "{}",
-    "tooltip": false,
-    "interval": 600,
-    "exec": "~/.config/waybar/scripts/weather.py",
-    "return-type": "json",
   },
 
   "custom/cyberpunk-text": {

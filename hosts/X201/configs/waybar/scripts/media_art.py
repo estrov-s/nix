@@ -9,7 +9,7 @@ import requests
 DEVNULL = subprocess.DEVNULL
 DEBUG = False
 
-PLACEHOLDER = os.path.expanduser("~/icons/tv.png")  # fallback if no art
+PLACEHOLDER = os.path.expanduser("~/.config/waybar/assets/dingnar.jpg")  # fallback if no art
 CACHE_DIR = os.path.expanduser("~/.cache/waybar-mpris-art")
 CACHE_FILE = os.path.expanduser("~/.cache/waybar-current-player")
 CACHE_MAX_FILES = 10
