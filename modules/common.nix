@@ -66,6 +66,7 @@
     noto-fonts
     noto-fonts-color-emoji
     nerd-fonts.jetbrains-mono
+    nerd-fonts.symbols-only
   ];
 
   boot.loader.grub.configurationLimit = lib.mkDefault 100;
