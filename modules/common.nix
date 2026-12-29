@@ -1,7 +1,7 @@
-{ config, pkgs, inputs, lib, username, ... }:
+{ config, pkgs, lib, ... }:
 
 {
-  imports = [ ./valhalla.nix ];
+  imports = [ ./users.nix ./valhalla.nix ];
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
   nixpkgs.config.allowUnfree = true;
@@ -27,12 +27,6 @@
     variant = "";
   };
   console.keyMap = lib.mkDefault "uk";
-
-  users.users.${username} = {
-    isNormalUser = true;
-    description = "Thief";
-    extraGroups = [ "networkmanager" "wheel" ];
-  };
 
   services.openssh.enable = true;
   services.upower.enable = true; 
@@ -67,6 +61,14 @@
     noto-fonts-color-emoji
     nerd-fonts.jetbrains-mono
     nerd-fonts.symbols-only
+  ];
+
+  # Every machine gets the same 8 GiB swapfile (was duplicated per host).
+  swapDevices = [
+    {
+      device = "/var/lib/swapfile";
+      size = 8192;
+    }
   ];
 
   boot.loader.grub.configurationLimit = lib.mkDefault 100;

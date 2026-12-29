@@ -1,7 +1,11 @@
-{ config, pkgs, username, ... }:
+{ pkgs, users, ... }:
 
 {
-  imports = [ ./hardware-configuration.nix ../../modules/desktop.nix ../../modules/ytm-rs.nix ];
+  imports = [
+    ./hardware-configuration.nix
+    ../../modules/desktop.nix
+    ../../modules/ytm-rs.nix
+  ];
 
   boot.loader.grub = {
     enable = true;
@@ -10,19 +14,14 @@
   };
   boot.kernelPackages = pkgs.linuxPackages_latest;
   boot.loader.grub.configurationLimit = 10;
-  boot.loader.grub.gfxmodeBios = "1280x800";	
-
-  swapDevices = [
-    {
-      device = "/var/lib/swapfile";
-      size = 8192;
-    }
-  ];
+  boot.loader.grub.gfxmodeBios = "1280x800";
 
   nix.settings = {
+    # Small machine: keep builds gentle.
     max-jobs = 2;
     cores = 1;
-    trusted-users = [ "root" username ];
+    # nixpkgs already defines "root" as a regular definition; lists merge.
+    trusted-users = builtins.attrNames users;
   };
 
   programs.ytm-rs.enable = true;
@@ -40,49 +39,23 @@
     wl-clipboard
     wayneko
     brotli
-	swaylock
-	mako
-	waybar
-	(python3.withPackages (ps: [ ps.requests ]))
-	sublime4
-	desktop-file-utils
-	glib-networking
-	cmatrix
+    swaylock
+    mako
+    waybar
+    (python3.withPackages (ps: [ ps.requests ]))
+    sublime4
+    desktop-file-utils
+    glib-networking
+    cmatrix
   ];
-  programs.nix-ld.libraries = with pkgs; [
-      stdenv.cc.cc
-      zlib
-      glib
-      gtk3
-      libGL
-    
-      # Wayland / Niri
-      wayland
-      wayland-protocols
-      libxkbcommon
-    
-      # X11 compatibility
-      libx11
-      libxcb
-      libXcursor
-      libXrandr
-      libXi
-      libXrender
-      libXScrnSaver
-      libXtst
-    
-      # Audio and other dependencies
-      alsa-lib
-      dbus
-      openssl
-      libpulseaudio
-    ];
- users.users.${username}.openssh.authorizedKeys.keys = [
- 	"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOLbz6XBVnYfaNbk63bFz6chC9PqviLfUPdjkNwtJeGi thief@ARCH-TMAIN"
- ];
- 
+
+  users.users.thief.openssh.authorizedKeys.keys = [
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOLbz6XBVnYfaNbk63bFz6chC9PqviLfUPdjkNwtJeGi thief@ARCH-TMAIN"
+  ];
+
   services.tlp.enable = true;
-  
+
+  # Rhine session for the greetd/tuigreet login screen.
   services.displayManager.sessionPackages = [
     ((pkgs.writeTextDir "share/wayland-sessions/rhine.desktop" ''
       [Desktop Entry]
@@ -92,7 +65,7 @@
       Type=Application
     '') // { providedSessions = [ "rhine" ]; })
   ];
-  security.pam.services.swaylock = {};
+  security.pam.services.swaylock = { };
 
   system.stateVersion = "26.11";
 }

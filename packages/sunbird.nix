@@ -1,9 +1,11 @@
-
 { pkgs }:
 
 let
   system = pkgs.stdenv.hostPlatform.system;
 
+  # Fetches and runs Sunbird's installer script at run time — deliberately
+  # not pinned like the nix builds below; it installs software Sunbird
+  # distributes outside this repo's sources.
   sunbirdInstaller = pkgs.writeShellApplication {
     name = "sunbird-install";
 
@@ -51,5 +53,9 @@ in {
   apps.${system}.sunbird = {
     type = "app";
     program = "${sunbird}/bin/sunbird";
+    meta = {
+      description = "Sunbird launcher";
+      mainProgram = "sunbird";
+    };
   };
 }

@@ -1,10 +1,7 @@
-{ config, pkgs, inputs, username, ... }:
+{ pkgs, ... }:
 
 let
-  sunbirdPackages = import ../../packages/sunbird.nix {
-    inherit pkgs;
-  };
-
+  sunbirdPackages = import ../../packages/sunbird.nix { inherit pkgs; };
 in
 {
   imports = [
@@ -22,82 +19,43 @@ in
       devices = [ "nodev" ];
       configurationLimit = 50;
     };
-  
+
     efi = {
       efiSysMountPoint = "/boot";
       canTouchEfiVariables = true;
     };
-  
+
     systemd-boot.enable = false;
   };
-  
+
   boot.plymouth.enable = true;
 
+  # This machine's keyboard differs from the gb default in modules/common.nix.
   services.xserver.xkb = {
     layout = "us";
     variant = "";
   };
   console.keyMap = "us";
 
-  swapDevices = [
-    {
-      device = "/var/lib/swapfile";
-      size = 8192;
-    }
-  ];
-
-  users.users.${username}.extraGroups = [
-      "omen-hw"
-  ];
+  users.users.thief.extraGroups = [ "omen-hw" ];
   systemd.defaultUnit = "graphical.target";
-  services.upower.enable = true;
   services.blueman.enable = true;
   programs.omen-space.enable = true;
   programs.ytm-rs.enable = true;
-  
-  
-  programs.nix-ld.libraries = with pkgs; [
-    stdenv.cc.cc
-    zlib
-    glib
-    gtk3
-    libGL
-  
-    # Wayland / Niri
-    wayland
-    wayland-protocols
-    libxkbcommon
-  
-    # X11 compatibility
-    libx11
-    libxcb
-    libXcursor
-    libXrandr
-    libXi
-    libXrender
-    libXScrnSaver
-    libXtst
-  
-    # Audio and other dependencies
-    alsa-lib
-    dbus
-    openssl
-    libpulseaudio
-  ];
-  environment.systemPackages = with pkgs; [
-  	kitty
-  	noctalia
-  	pciutils
-  	ryzenadj
-  	qdiskinfo
-  	qdirstat
-  	
-  	sunbirdPackages.packages.${pkgs.stdenv.hostPlatform.system}.sunbird
-  	sunbirdPackages.packages.${pkgs.stdenv.hostPlatform.system}.sunbirdInstaller
 
-  	gst_all_1.gstreamer
+  environment.systemPackages = with pkgs; [
+    kitty
+    noctalia
+    pciutils
+    ryzenadj
+    qdiskinfo
+    qdirstat
+
+    sunbirdPackages.packages.${pkgs.stdenv.hostPlatform.system}.sunbird
+    sunbirdPackages.packages.${pkgs.stdenv.hostPlatform.system}.sunbirdInstaller
+
+    gst_all_1.gstreamer
   ];
 
   system.stateVersion = "26.11";   # the release first installed on that machine
 }
-

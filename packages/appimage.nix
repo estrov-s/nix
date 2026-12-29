@@ -1,4 +1,6 @@
-# flakes/appimage.nix
+# Turns a pinned AppImage source (packages/_sources, refreshed by nvfetcher)
+# into a NixOS module with a programs.<name>.enable option. Used by the
+# ytm-rs and hydra-launcher modules.
 { pkgs, lib }:
 {
   sourceKey,

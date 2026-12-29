@@ -39,9 +39,10 @@ EOF
 { ... }:
 
 {
-  imports = [ ../../home/common.nix ];
-
-  home.stateVersion = "26.11";
+  # This host's home fragment: dotfiles as home-manager options, e.g.
+  #   xdg.configFile."name" = { source = ./configs/name; recursive = true; };
+  # It is imported by users/<name>/home.nix, which also pulls in
+  # home/common.nix and sets home.stateVersion.
 }
 EOF
 

@@ -9,31 +9,36 @@
         url = "github:happyzxzxz/valhallaDots";
         flake = false;  
     };
-    ytm-rs = {
-      url = "github:grapedjuice/ytm-rs";
-      flake = false;
-    };
     omen-space = {
       url = "github:omenspace/omen-space";
       inputs.nixpkgs.follows = "nixpkgs";
-    };
-    nur = {
-       url = "github:nix-community/NUR";
-       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
   outputs = { self, nixpkgs, home-manager, ... }@inputs:
     let
       system = "x86_64-linux";
+
+      # Every account this flake manages. To add a user: add an entry here
+      # and create users/<name>/home.nix (see users/thief/). Hosts extend an
+      # account with users.users.<name>.* in their default.nix.
+      users = {
+        thief = {
+          description = "Thief";
+          extraGroups = [ "networkmanager" "wheel" ];
+        };
+      };
+
+      # Primary user and the checkout path on their machines; both are read
+      # back by scripts/push-x201.sh from the `lib` output below.
       username = "thief";
-      # Where this repo is checked out; linked dotfiles point here.
       flakeDir = "/home/${username}/nixos";
-      pkgs = import nixpkgs { inherit system; };
+      # Same unfree policy as nixpkgs.config in modules/common.nix.
+      pkgs = import nixpkgs { inherit system; config.allowUnfree = true; };
       
       mkHost = hostname: nixpkgs.lib.nixosSystem {
         inherit system;
-        specialArgs = { inherit hostname inputs username; };
+        specialArgs = { inherit hostname inputs users; };
         modules = [
           ./modules/common.nix
           ./hosts/${hostname}
@@ -43,8 +48,10 @@
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
             home-manager.backupFileExtension = "bak";
-            home-manager.extraSpecialArgs = { inherit hostname flakeDir; };
-            home-manager.users.${username} = import ./hosts/${hostname}/home.nix;
+            home-manager.extraSpecialArgs = { inherit hostname; };
+            home-manager.users = nixpkgs.lib.mapAttrs
+              (name: _: import ./users/${name}/home.nix)
+              users;
           }
         ];
       };
