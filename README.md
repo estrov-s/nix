@@ -12,6 +12,8 @@ flake.nix                     inputs, the `users` attrSet, host wiring
 users/<name>/                 per-user home-manager module
   thief/home.nix                imports home/common.nix + the host's home fragment
 home/common.nix               home settings shared by every user
+home/configs.nix              common dotfile baselines (mkDefault entries)
+home/configs/                 the common dotfile trees
 modules/                      NixOS modules
   common.nix                   locale, accounts, swap, nix settings, audio,
                                greetd, base packages
@@ -74,15 +76,15 @@ them out of the checkout; it is gone).
 
 - **Common baselines** — `home/configs/<app>/` trees, wired in
   `home/configs.nix` (imported by `home/common.nix`, so every user gets them)
-  with `lib.mkDefault`: mako, river, waybar today.
+  with `lib.mkDefault`: mako and river today.
 - **Host overrides** — `hosts/<HOST>/configs/<app>/` trees, wired in
   `hosts/<HOST>/home.nix` with plain definitions. A plain entry beats the
   common `mkDefault` for the same app (whole-directory replacement);
   `"<app>".enable = false` opts a host out of a common app it doesn't use
-  (VICTUS does this for mako/river/waybar).
+  (VICTUS does this for mako/river).
 
 For a per-file override instead of per-app, define file-level entries
-(`"waybar/config.jsonc"`) — but don't mix them with a directory-level entry
+(`"<app>/<file>"`) — but don't mix them with a directory-level entry
 for the same app; list every file of that app explicitly.
 
 ## Updating inputs

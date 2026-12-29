@@ -15,9 +15,5 @@
       source = lib.mkDefault ./configs/river;
       recursive = lib.mkDefault true;
     };
-    "waybar" = {
-      source = lib.mkDefault ./configs/waybar;
-      recursive = lib.mkDefault true;
-    };
   };
 }

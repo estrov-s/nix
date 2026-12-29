@@ -14,10 +14,9 @@
       recursive = true;
     };
 
-    # The common mako/river/waybar baselines (home/configs.nix) aren't used
-    # on this host — the niri stack replaces them.
+    # The common mako/river baselines (home/configs.nix) aren't used
+    # on this host — the niri/noctalia stack replaces them.
     "mako".enable = false;
     "river".enable = false;
-    "waybar".enable = false;
   };
 }
