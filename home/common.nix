@@ -1,6 +1,8 @@
 { ... }:
 
 {
+  imports = [ ./configs.nix ];
+
   programs.librewolf = {
       # Enable WebGL, cookies and history
       settings = {

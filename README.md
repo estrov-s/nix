@@ -67,11 +67,23 @@ split them per user if that ever needs to differ.
 
 ## Dotfiles
 
-`hosts/<HOST>/configs/` trees are wired in `hosts/<HOST>/home.nix` as
-`xdg.configFile` entries (`source = ./configs/<name>; recursive = true`).
-They are **copied into the store**: after editing a dotfile, run a rebuild —
-there are no live symlinks any more (the old `home/configs.nix` mechanism
-linked them out of the checkout; it is gone).
+Two layers, both explicit `xdg.configFile` entries. Everything is **copied
+into the store**: after editing a dotfile, run a rebuild — there are no live
+symlinks any more (the old `home/configs.nix` auto-discovery mechanism linked
+them out of the checkout; it is gone).
+
+- **Common baselines** — `home/configs/<app>/` trees, wired in
+  `home/configs.nix` (imported by `home/common.nix`, so every user gets them)
+  with `lib.mkDefault`: mako, river, waybar today.
+- **Host overrides** — `hosts/<HOST>/configs/<app>/` trees, wired in
+  `hosts/<HOST>/home.nix` with plain definitions. A plain entry beats the
+  common `mkDefault` for the same app (whole-directory replacement);
+  `"<app>".enable = false` opts a host out of a common app it doesn't use
+  (VICTUS does this for mako/river/waybar).
+
+For a per-file override instead of per-app, define file-level entries
+(`"waybar/config.jsonc"`) — but don't mix them with a directory-level entry
+for the same app; list every file of that app explicitly.
 
 ## Updating inputs
 

@@ -3,9 +3,7 @@
 {
   programs.librewolf.enable = true;
 
-  # Dotfiles as home-manager options: copied into the store at rebuild time,
-  # so an edit here needs `nixos-rebuild switch` to take effect (the old
-  # home/configs.nix linked them live out of the checkout instead).
+  # Host-specific dotfiles (store copies; rebuild after editing).
   xdg.configFile = {
     "niri" = {
       source = ./configs/niri;
@@ -15,5 +13,11 @@
       source = ./configs/noctalia;
       recursive = true;
     };
+
+    # The common mako/river/waybar baselines (home/configs.nix) aren't used
+    # on this host — the niri stack replaces them.
+    "mako".enable = false;
+    "river".enable = false;
+    "waybar".enable = false;
   };
 }

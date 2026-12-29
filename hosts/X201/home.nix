@@ -1,19 +1,14 @@
 { ... }:
 
 {
-  # Dotfiles as home-manager options (see the note in ../VICTUS/home.nix).
-  xdg.configFile = {
-    "mako" = {
-      source = ./configs/mako;
-      recursive = true;
-    };
-    "river" = {
-      source = ./configs/river;
-      recursive = true;
-    };
-    "waybar" = {
-      source = ./configs/waybar;
-      recursive = true;
-    };
-  };
+  # This host runs on the common baselines from home/configs.nix (mako,
+  # river, waybar). To customise one here, add a plain entry pointing at
+  # hosts/X201/configs/<app> — a plain definition beats the common
+  # mkDefault:
+  #   xdg.configFile."waybar" = {
+  #     source = ./configs/waybar;
+  #     recursive = true;
+  #   };
+  # and to drop a common app this host doesn't use:
+  #   xdg.configFile."mako".enable = false;
 }

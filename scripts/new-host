@@ -39,10 +39,11 @@ EOF
 { ... }:
 
 {
-  # This host's home fragment: dotfiles as home-manager options, e.g.
-  #   xdg.configFile."name" = { source = ./configs/name; recursive = true; };
-  # It is imported by users/<name>/home.nix, which also pulls in
-  # home/common.nix and sets home.stateVersion.
+  # This host's home fragment. Common baselines live in home/configs
+  # (wired with mkDefault in home/configs.nix); override an app here with a
+  # plain entry pointing at hosts/<host>/configs/<app>, or opt out with
+  # xdg.configFile."<app>".enable = false. Imported by users/<name>/home.nix,
+  # which also pulls in home/common.nix and sets home.stateVersion.
 }
 EOF
 
