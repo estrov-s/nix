@@ -1,28 +1,22 @@
 # sops creation rules for secrets/*.yaml (see README "Secrets").
-# Replace the three TODO recipients below, then create/edit the secrets file:
-#   nix-shell -p sops age --run "sops secrets/secrets.yaml"
-# (sops validates recipient format, so it will refuse these TODO strings
-# until they are real age1... keys — that's deliberate.)
+# Recipients are public keys — safe to commit. VICTUS stays commented out
+# until that machine exists; when it does, add its key (ssh-to-age on it),
+# uncomment both lines below, and run:
+#   nix-shell -p sops --run "sops updatekeys secrets/secrets.yaml"
 keys:
-  # your personal editing key:
-<<<<<<< HEAD
+  # personal editing key (age v1.4 keys are long — that's expected):
   #   mkdir -p ~/.config/sops/age
   #   nix-shell -p age --run "age-keygen -o ~/.config/sops/age/keys.txt"
   #   nix-shell -p age --run "age-keygen -y ~/.config/sops/age/keys.txt"
-  - &personal TODO_age1_personal
-=======
-  #   mkdir -p ~/.config/sops/age && age-keygen -o ~/.config/sops/age/keys.txt
-  #   age-keygen -y ~/.config/sops/age/keys.txt
   - &personal age1pq16u7fcx5fd3klhqfrhwnmxqmj3umek3hv2hqhvkhy2stue73jtvgtvwdg84jtwl8zadf7u9y4fmetlw9fkzy7cvtn2d7n2xcqaevkaksrnxg8dv6er9f2q7nj8aatc4x2gvntzslxgpwj79qv6txpvqw20rstvxwvt3jzy3sl5ds496fvtjckqw6jq0zl9vz6kstnrynfkw49ksqz0gvtwac2ycy60qf8xpcmnvln03hl3q7yhfvug39xctc43d4hjjvn22rlnzqzmrgh0kgd26gqxk7eecr3w32qs06skgg8j8l2gaxsaskdxle86h8rgqshj9nnyhqlucmj4rnmdmv5jyp4e9s2h94wk7ga0kx8ka0e4mnntylqpxkrp6qnudfqwmzzcd5ac9kr3qzjyfuqauvgxwqxyxfmfznahn8nyyyj8ew2dwh33j9eqv7p25ya8jz9sep6sgtmwhu6gwgf6t8depudfzk9uk4z35trfjhndspdwsyq6gwfdcufepf4x8fnw2uj4fgz8f9evyfsgjp439kzqtzu9t92hzg4yezfvp8g88sxxyyns4q0cl9q49vf3yprklsy5yv8qd3p5g26a7esjpz988zaa2wraf696vt2q7yttc6qn0vnm0zdf52d4q9k6js3znjkdvg0d3rjh9y3z09qvj6mf66qntxcz2zsnpncgnmx2ae5jjl5tgc49vnx63j6uh4m0eznhse3jaqdsfuw5kg4kn72vjzq95f3n8rf4zxd02vs9mt3vddvh8qmsu93796y0npkcgmejexvd296tplcmgt4jg2nfqcf2t2yhl4f8rr0sjr3e29sa7zufnr6pm649pkvdjpu5qne76unefqeel47nrzezkq9xsrkvfqszy73wzrp903mayz9dfml8f7zqrluqad7fqg3dzpsvvqa5q9yyxfydw0ckvd2ljs32a6y3pu5j9crfg03xw7etqre9kmsk02zg9hfd2m6ksw08yu7l9jy3vv3aq7687gae86jv7syukvse43cj0s84wd4vdnwud79a7qrqddpyy79zfmnqc250w47s5q9kqustlzgpr22s6szegs5jeay4xypvn02pxxevq3tnz4x8auwxaqhae59dg3xw968k2yy89y9ravv6m2fcgalew8thg2ft3dwvwn6v086e29v2g8s79azuf9e799m76hyg30fddm9ualqk2mu4cg3uwmq47l6gckyv0ykeds85v4jxxzqf0h94nux8q2lc9d3pzr8w7t9jlr4ymunka08m2rdctekwvz2rwwahf2w2xwx9393xcsve0ayh06exq77ud604cvmn93p2rsy8ajy9tzhmdu3z5pz98sr0st29w22z8uzkycj32ghc2nyr65kzh3wgswagcy3tzq7agj8s7xtxkfmj3nwus26pvvtv9xz25qz9fp7wzsgg9f2r5jyrtnxyh9utug4sxqcunymq2f3cj3nw2wkyr2hsj5uqzdwjxky32vrhywx3u6dqr8w6yxw3d224s3tu7q4w6yvp23w8j2u4c48ltdewu56xjp5409la2tavqfetngkztauezt6w03t2sfpupp3nz3nf5xu4nzg20wg5jef95mkttujyf04qfzzjvejqx9npzu9ggrtsw9spft7vqhhslr8h2ayrxcpz89z80j649mf929xhat0tu44s5lqkgkwv8megg5s4kaz9gvv67k4p06ahnna2x0x7txplcjg6mmnrgfntr86qvfzgssce9s8q568872pj7mnxd5jwrydkltr7mh5ec0e5sk3cj0u5qf2td92fjnst8nzz6efrzf6g0n8mgphqdx9jhzxz72fejw0pcff3veqxeu37675xde3mlypjp4dqvq5cx42lnk3j3v996z68myl3leutuw8hmf6hxed20axdgufpudnk6s6
->>>>>>> 268cacc (add sops configs)
   # each host's key — run ON that machine:
   #   nix-shell -p ssh-to-age --run 'cat /etc/ssh/ssh_host_ed25519_key.pub | ssh-to-age'
   - &x201 age1rcp7p852n2r6z5kwnj70aqurghd52ags8v3wts9lqlgyepefmdmsu7gnwr
-  - &victus TODO_age1_victus
+  # - &victus <age key from VICTUS — add when it exists>
 creation_rules:
   - path_regex: secrets/[^/]+\.yaml$
     key_groups:
       - age:
           - *personal
           - *x201
-         # - *victus
+          # - *victus
