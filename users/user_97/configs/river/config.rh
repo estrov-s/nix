@@ -83,7 +83,6 @@ keybinds [
     super, l, moveFocus, Right
     super, j, moveFocus, Down
     super, k, moveFocus, Up
-    super, ?, launch, librewolf
 
     super, Left, moveFocus, Left
     super, Right, moveFocus, Right
@@ -170,7 +169,7 @@ startup [
     dbus-update-activation-environment --all --systemd
     kanshi
     wayneko --layer top
-	swaybg -i ./Wallpaper.jpg -m fit
+	swaybg -i ~/.config/river/Wallpaper.jpg -m fit
 	channel
 ]
 

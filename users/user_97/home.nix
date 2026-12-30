@@ -1,4 +1,4 @@
-{ hostname, pkgs, ... }:
+{ hostname, pkgs, lib, ... }:
 
 {
   imports = [
@@ -14,5 +14,6 @@
     iets # fast nix client; upstream also ships a nixosModule for classic mode
   ];
 
+  xdg.configFile."river".source = lib.mkForce ./configs/river;
   home.stateVersion = "26.11";
 }
