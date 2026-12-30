@@ -115,15 +115,17 @@ Machines decrypt with their own SSH host key (`sops.age.sshKeyPaths` in
 One-time setup:
 
 ```bash
-# 1. your editing key
-mkdir -p ~/.config/sops/age && age-keygen -o ~/.config/sops/age/keys.txt
+# 1. your editing key (age-keygen isn't on PATH on the bare machines)
+mkdir -p ~/.config/sops/age
+nix-shell -p age --run "age-keygen -o ~/.config/sops/age/keys.txt"
 # 2. each host's recipient (run on that machine)
 nix-shell -p ssh-to-age --run 'cat /etc/ssh/ssh_host_ed25519_key.pub | ssh-to-age'
 # 3. paste the age1... strings into .sops.yaml, then create the secrets file
 nix-shell -p sops age --run "sops secrets/secrets.yaml"
 ```
 
-Hashes come from `mkpasswd -s` (yescrypt). Notes:
+Hashes come from `mkpasswd -s` (yescrypt; `nix-shell -p mkpasswd` — not
+installed by default). Notes:
 
 - With the default `users.mutableUsers = true`, a hash is applied only when
   the account is first created — existing accounts keep their password.
