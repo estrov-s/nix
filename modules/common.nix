@@ -30,6 +30,7 @@
 
   services.openssh.enable = true;
   services.upower.enable = true; 
+  services.tailscale.enable = true;
   environment.systemPackages = with pkgs; [
      micro 
      git
