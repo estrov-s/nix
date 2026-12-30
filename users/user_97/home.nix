@@ -14,6 +14,10 @@
     iets # fast nix client; upstream also ships a nixosModule for classic mode
   ];
 
+  # User-level dotfile overrides — the layer above hosts/<host>/home.nix
+  # (pattern documented in users/thief/home.nix). mkForce beats the common
+  # mkDefault baselines; recursive stays true from home/configs.nix.
   xdg.configFile."river".source = lib.mkForce ./configs/river;
+
   home.stateVersion = "26.11";
 }
