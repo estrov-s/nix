@@ -14,8 +14,6 @@
   programs.gamemode.enable = true;
   programs.hydra-launcher.enable = true;
 
-  environment.systemPackages = with pkgs; [
-    protonplus
-    prismlauncher
-  ];
+  # protonplus and prismlauncher moved to the VICTUS home fragment
+  # (home.packages); the modules above cover the system side.
 }

@@ -40,16 +40,15 @@ in
   users.users.thief.extraGroups = [ "omen-hw" ];
   systemd.defaultUnit = "graphical.target";
   services.blueman.enable = true;
+  # The module installs noctalia (was a bare systemPackage).
+  programs.noctalia.enable = true;
   programs.omen-space.enable = true;
   programs.ytm-rs.enable = true;
 
   environment.systemPackages = with pkgs; [
     kitty
-    noctalia
     pciutils
     ryzenadj
-    qdiskinfo
-    qdirstat
 
     sunbirdPackages.packages.${pkgs.stdenv.hostPlatform.system}.sunbird
     sunbirdPackages.packages.${pkgs.stdenv.hostPlatform.system}.sunbirdInstaller

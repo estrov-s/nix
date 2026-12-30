@@ -1,4 +1,4 @@
-{ ... }:
+{ pkgs, ... }:
 
 {
   programs.librewolf.enable = true;
@@ -19,4 +19,13 @@
     "mako".enable = false;
     "river".enable = false;
   };
+
+  # User apps for this host (were environment.systemPackages in
+  # default.nix / gaming.nix).
+  home.packages = with pkgs; [
+    qdiskinfo
+    qdirstat
+    prismlauncher
+    protonplus
+  ];
 }

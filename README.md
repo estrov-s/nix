@@ -10,7 +10,8 @@ are the reproducibility contract for this repo.
 ```
 flake.nix                     inputs, the `users` attrSet, host wiring
 users/<name>/                 per-user home-manager module
-  thief/home.nix                imports home/common.nix + the host's home fragment
+  thief/home.nix                imports home/common.nix + the host's home
+                               fragment, plus apps shared by every host
 home/common.nix               home settings shared by every user
 home/configs.nix              common dotfile baselines (mkDefault entries)
 home/configs/                 the common dotfile trees
@@ -28,7 +29,8 @@ hosts/<HOST>/                 one directory per machine; every directory here
   default.nix                    becomes a nixosConfiguration (auto-discovered)
   hardware-configuration.nix    generated per machine, keep as-is
   home.nix                     that host's home fragment: dotfiles as
-                               xdg.configFile entries
+                               xdg.configFile entries + host-specific
+                               home.packages
   configs/                     the dotfile trees home.nix references
 packages/                     package definitions
   _sources/                    nvfetcher-pinned sources (generated; commit)
@@ -118,3 +120,13 @@ primary user or the checkout path ever changes, update both places.
 - ytm-rs and hydra-launcher are installed as pinned AppImages via
   `packages/appimage.nix`; `packages/ytm-rs.nix` (a source build) was removed
   as dead code — see git history if it's ever wanted back.
+- Package placement: `environment.systemPackages` is for what needs the whole
+  system (tty/rescue tools, hardware and setuid helpers, shared libraries);
+  everything user-facing lives in `home.packages` — `users/thief/home.nix`
+  across hosts, `hosts/<HOST>/home.nix` per host. Apps with an upstream module
+  enable the module instead of a bare package: `programs.niri` (X201),
+  `programs.noctalia` (VICTUS), `programs.librewolf` (both).
+- The niri module stays enabled on X201 even though it currently runs river,
+  so switching DEs is just a session choice.
+- wireplumber needs no package: `services.pipewire.wireplumber.enable`
+  defaults to `pipewire.enable`.

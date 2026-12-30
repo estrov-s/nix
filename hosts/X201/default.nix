@@ -27,13 +27,11 @@
   programs.ytm-rs.enable = true;
   environment.systemPackages = with pkgs; [
     wget
-    librewolf
     river
     river-channel
     rhine
     grim
     slurp
-    niri
     alacritty
     swaybg
     wl-clipboard
@@ -42,12 +40,12 @@
     swaylock
     mako
     waybar
-    (python3.withPackages (ps: [ ps.requests ]))
-    sublime4
     desktop-file-utils
     glib-networking
-    cmatrix
   ];
+  # librewolf moved to home (programs.librewolf in home.nix); niri comes
+  # from programs.niri.enable (desktop.nix) — kept for DE switching;
+  # cmatrix/sublime4/python3 moved to the X201 home fragment.
 
   users.users.thief.openssh.authorizedKeys.keys = [
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOLbz6XBVnYfaNbk63bFz6chC9PqviLfUPdjkNwtJeGi thief@ARCH-TMAIN"

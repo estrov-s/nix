@@ -35,12 +35,12 @@
     libpulseaudio
   ];
 
+  # fuzzel and dolphin moved to home.packages (users/thief/home.nix);
+  # wireplumber needs no package entry — services.pipewire.wireplumber
+  # is default-enabled with pipewire and runs the daemon.
   environment.systemPackages = with pkgs; [
-    fuzzel
     xwayland-satellite
-    kdePackages.dolphin
     swayidle
-    wireplumber
     ffmpeg
     playerctl
     appimage-run
