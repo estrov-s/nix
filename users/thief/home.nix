@@ -7,10 +7,11 @@
     ../../hosts/${hostname}/home.nix
   ];
 
-  # Desktop apps shared by every host (were desktop.nix systemPackages).
+  # Apps shared by every host (were desktop.nix systemPackages).
   home.packages = with pkgs; [
     fuzzel
     kdePackages.dolphin
+    iets # fast nix client; upstream also ships a nixosModule for classic mode
   ];
 
   home.stateVersion = "26.11";
