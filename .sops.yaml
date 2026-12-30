@@ -1,0 +1,21 @@
+# sops creation rules for secrets/*.yaml (see README "Secrets").
+# Replace the three TODO recipients below, then create/edit the secrets file:
+#   nix-shell -p sops age --run "sops secrets/secrets.yaml"
+# (sops validates recipient format, so it will refuse these TODO strings
+# until they are real age1... keys — that's deliberate.)
+keys:
+  # your personal editing key:
+  #   mkdir -p ~/.config/sops/age && age-keygen -o ~/.config/sops/age/keys.txt
+  #   age-keygen -y ~/.config/sops/age/keys.txt
+  - &personal TODO_age1_personal
+  # each host's key — run ON that machine:
+  #   nix-shell -p ssh-to-age --run 'cat /etc/ssh/ssh_host_ed25519_key.pub | ssh-to-age'
+  - &x201 TODO_age1_x201
+  - &victus TODO_age1_victus
+creation_rules:
+  - path_regex: secrets/[^/]+\.yaml$
+    key_groups:
+      - age:
+          - *personal
+          - *x201
+          - *victus

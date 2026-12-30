@@ -31,6 +31,14 @@
   services.openssh.enable = true;
   services.upower.enable = true; 
   services.tailscale.enable = true;
+
+  # sops-nix (input + module wired in flake.nix). Account password hashes
+  # live in secrets/secrets.yaml under users.<name>; hosts decrypt with
+  # their own SSH host key. See .sops.yaml + README "Secrets".
+  sops = {
+    defaultSopsFile = ../secrets/secrets.yaml;
+    age.sshKeyPaths = [ "/etc/ssh/ssh_host_ed25519_key" ];
+  };
   environment.systemPackages = with pkgs; [
      micro 
      git
