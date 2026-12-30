@@ -27,6 +27,10 @@
           description = "Thief";
           extraGroups = [ "networkmanager" "wheel" ];
         };
+        user_97 = {
+          description = "Test User";
+          extraGroups = [ "networkmanager" "wheel" ];
+        };
       };
 
       # Primary user and the checkout path on their machines; both are read
