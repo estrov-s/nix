@@ -48,6 +48,7 @@
      jq
      fastfetch
      nvfetcher
+     nixd
    ];
 
   nix.gc = {

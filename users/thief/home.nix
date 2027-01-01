@@ -9,10 +9,12 @@
 
   # Apps shared by every host (were desktop.nix systemPackages).
   home.packages = with pkgs; [
+    umu-launcher
     fuzzel
     kdePackages.dolphin
     iets # fast nix client; upstream also ships a nixosModule for classic mode
   ];
+  
 
   # User-level dotfile overrides — the layer above hosts/<host>/home.nix.
   # Trees live in users/<name>/configs/<app>/; lib.mkForce makes a user
@@ -22,6 +24,8 @@
   # If a host opted an app out (VICTUS: "mako".enable = false), add
   #   enable = lib.mkForce true;
   # here too. Keep home.packages plain — lists merge across all layers.
+
+  xdg.configFile."micro/plug".source = lib.mkForce ./configs/micro/plug;
 
   home.stateVersion = "26.11";
 }

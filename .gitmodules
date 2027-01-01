@@ -1,0 +1,3 @@
+[submodule "users/thief/configs/micro/plug/mlsp"]
+	path = users/thief/configs/micro/plug/mlsp
+	url = https://github.com/Andriamanitra/mlsp/
