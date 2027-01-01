@@ -170,7 +170,7 @@ settings = {
     -- Use LSP completion in place of micro's default Autocomplete action when
     -- available (you can bind `command:lsp autocomplete` command to a different
     -- key in ~/.config/micro/bindings.json even if this setting is false)
-    tabAutocomplete = false,
+    tabAutocomplete = true,
 
     -- Automatically start language server(s) when a buffer with matching
     -- filetype is opened
