@@ -857,9 +857,9 @@ function completionAction(bufpane)
 
             local function bySortText(itemA, itemB)
                 if itemA.sortText == itemB.sortText then
-                    return string.lower(itemA.label) < string.lower(itemB.label)
+                    return string.lower(itemA.label or "") < string.lower(itemB.label or "")
                 else
-                    return string.lower(itemA.sortText) < string.lower(itemB.sortText)
+                    return string.lower(itemA.sortText or "") < string.lower(itemB.sortText or "")
                 end
             end
 
